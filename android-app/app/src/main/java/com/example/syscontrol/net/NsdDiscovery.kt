@@ -14,7 +14,7 @@ data class DiscoveredDevice(
     val port: Int,
 ) {
     val osType: OsType
-        get() = if (platform.contains("windows", ignoreCase = true)) OsType.WIN else OsType.MAC
+        get() = OsType.fromPlatform(platform)
 }
 
 /**

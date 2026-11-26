@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">SysControl</string>
+
+    <!-- Top bar / common -->
+    <string name="scan_devices">Scan devices</string>
+    <string name="stop_discovery">Stop discovery</string>
+    <string name="add_device">Add device</string>
+    <string name="shutdown">Shut down</string>
+    <string name="delete">Delete</string>
+    <string name="online">Online</string>
+    <string name="offline">Offline</string>
+    <string name="add_manually">Add manually</string>
+
+    <!-- Bottom CTA / list -->
+    <string name="shutdown_all_count">Shut down all (%1$d online)</string>
+    <string name="discovered_devices">%1$d devices found (tap to pair)</string>
+    <string name="scanning_mdns">Scanning _shutdown._tcp …</string>
+
+    <!-- Empty state -->
+    <string name="no_devices_title">No devices yet</string>
+    <string name="no_devices_desc">Connect your phone and computer to the same LAN, then scan to discover devices automatically, or add one manually.</string>
+
+    <!-- Add device dialog -->
+    <string name="dialog_add_title">Add device</string>
+    <string name="field_name">Name</string>
+    <string name="field_ip">IP address</string>
+    <string name="field_port">Port</string>
+    <string name="field_token">Token (pairing password)</string>
+    <string name="token_hint">The token from config.json on your computer</string>
+    <string name="auto_detect_note">OS type is auto-detected by default and corrected after connecting.</string>
+    <string name="os_auto">Auto-detect</string>
+    <string name="os_windows">Windows</string>
+    <string name="os_macos">macOS</string>
+    <string name="os_linux">Linux (fnOS)</string>
+    <string name="save">Save</string>
+    <string name="cancel">Cancel</string>
+
+    <!-- Delete confirmation -->
+    <string name="delete_title">Remove device</string>
+    <string name="delete_message">Remove \"%1$s\"? This cannot be undone.</string>
+    <string name="confirm">Remove</string>
+
+    <!-- Results / errors -->
+    <string name="msg_input_required">Name / IP / Token cannot be empty</string>
+    <string name="msg_shutdown_sent">%1$s: shutdown command sent</string>
+    <string name="msg_shutdown_failed">%1$s: %2$s</string>
+    <string name="msg_no_online_devices">No devices online</string>
+    <string name="err_token">Invalid token (401)</string>
+    <string name="err_forbidden">IP not authorized (403)</string>
+    <string name="err_http">HTTP %1$s</string>
+    <string name="err_network">Connection failed: %1$s</string>
+</resources>

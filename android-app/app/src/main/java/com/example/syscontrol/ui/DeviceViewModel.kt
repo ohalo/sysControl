@@ -3,6 +3,7 @@ package com.example.syscontrol.ui
 import android.app.Application
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
+import com.example.syscontrol.R
 import com.example.syscontrol.data.Device
 import com.example.syscontrol.data.DeviceStore
 import com.example.syscontrol.data.OsType
@@ -46,11 +47,14 @@ class DeviceViewModel(app: Application) : AndroidViewModel(app) {
         startHealthPolling()
     }
 
+    private fun str(resId: Int, vararg args: Any): String =
+        getApplication<Application>().getString(resId, *args)
+
     // ---------- 设备增删 ----------
 
     fun addDevice(name: String, os: OsType, ip: String, port: Int, token: String) {
         if (name.isBlank() || ip.isBlank() || token.isBlank()) {
-            toast("名称 / IP / Token 不能为空")
+            toast(R.string.msg_input_required)
             return
         }
         store.add(name.trim(), os, ip.trim(), port, token.trim())
@@ -96,8 +100,24 @@ class DeviceViewModel(app: Application) : AndroidViewModel(app) {
             while (isActive) {
                 val devices = _state.value.devices
                 if (devices.isNotEmpty()) {
-                    val online = devices.filter { client.health(it) }.map { it.id }.toSet()
-                    _state.value = _state.value.copy(online = online)
+                    val online = mutableSetOf<String>()
+                    var changed = false
+                    for (d in devices) {
+                        val platform = client.health(d)
+                        if (platform != null) online += d.id
+                        // 「自动识别」（OTHER）设备：首次 /health 解析 platform 自动纠正 OS
+                        if (platform != null && d.os == OsType.OTHER) {
+                            val detected = OsType.fromPlatform(platform)
+                            if (detected != OsType.OTHER) {
+                                store.update(d.copy(os = detected))
+                                changed = true
+                            }
+                        }
+                    }
+                    _state.value = _state.value.copy(
+                        online = online,
+                        devices = if (changed) store.load() else _state.value.devices,
+                    )
                 }
                 delay(HEALTH_INTERVAL_MS)
             }
@@ -110,8 +130,8 @@ class DeviceViewModel(app: Application) : AndroidViewModel(app) {
         viewModelScope.launch {
             _state.value = _state.value.copy(busy = _state.value.busy + device.id)
             when (val r = client.shutdown(device)) {
-                ShutdownResult.Success -> toast("${device.name}: 关机指令已送达")
-                is ShutdownResult.Error -> toast("${device.name}: ${r.message}")
+                ShutdownResult.Success -> toast(R.string.msg_shutdown_sent, device.name)
+                is ShutdownResult.Error -> toast(R.string.msg_shutdown_failed, device.name, errText(r))
             }
             _state.value = _state.value.copy(busy = _state.value.busy - device.id)
         }
@@ -122,7 +142,7 @@ class DeviceViewModel(app: Application) : AndroidViewModel(app) {
         viewModelScope.launch {
             val targets = _state.value.devices.filter { it.id in _state.value.online }
             if (targets.isEmpty()) {
-                toast("没有在线设备")
+                toast(R.string.msg_no_online_devices)
                 return@launch
             }
             _state.value = _state.value.copy(busy = _state.value.busy + targets.map { it.id }.toSet())
@@ -131,15 +151,26 @@ class DeviceViewModel(app: Application) : AndroidViewModel(app) {
             }.awaitAll()
             results.forEach { (d, r) ->
                 when (r) {
-                    ShutdownResult.Success -> toast("${d.name}: 关机指令已送达")
-                    is ShutdownResult.Error -> toast("${d.name}: ${r.message}")
+                    ShutdownResult.Success -> toast(R.string.msg_shutdown_sent, d.name)
+                    is ShutdownResult.Error -> toast(R.string.msg_shutdown_failed, d.name, errText(r))
                 }
             }
             _state.value = _state.value.copy(busy = _state.value.busy - targets.map { it.id }.toSet())
         }
     }
 
-    private fun toast(msg: String) {
+    private fun errText(e: ShutdownResult.Error): String = when (e.kind) {
+        ShutdownResult.Kind.TOKEN -> str(R.string.err_token)
+        ShutdownResult.Kind.FORBIDDEN -> str(R.string.err_forbidden)
+        ShutdownResult.Kind.HTTP -> str(R.string.err_http, e.detail ?: "")
+        ShutdownResult.Kind.NETWORK -> str(R.string.err_network, e.detail ?: "")
+    }
+
+    private fun toast(resId: Int, vararg args: Any) {
+        toastStr(str(resId, *args))
+    }
+
+    private fun toastStr(msg: String) {
         _state.value = _state.value.copy(messages = (_state.value.messages + msg).takeLast(6))
     }
 

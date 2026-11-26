@@ -37,6 +37,9 @@ class DeviceStore(context: Context) {
 
     fun remove(id: String) = save(load().filterNot { it.id == id })
 
+    /** 按 id 整体替换设备（用于自动识别后纠正 OS 类型）。 */
+    fun update(device: Device) = save(load().map { if (it.id == device.id) device else it })
+
     private fun save(list: List<Device>) {
         prefs.edit().putString(KEY, json.encodeToString(list)).apply()
     }

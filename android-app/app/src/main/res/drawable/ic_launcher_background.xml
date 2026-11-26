@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 图标背景层：蓝色对角渐变（设计稿《SysControl App图标》背景层） -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <gradient
+        android:angle="315"
+        android:startColor="#1A73E8"
+        android:endColor="#0B47A0"
+        android:type="linear" />
+</shape>

@@ -1,4 +1,53 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">SysControl</string>
+
+    <!-- 顶栏 / 通用 -->
+    <string name="scan_devices">扫描设备</string>
+    <string name="stop_discovery">停止发现</string>
+    <string name="add_device">添加设备</string>
+    <string name="shutdown">关机</string>
+    <string name="delete">删除</string>
+    <string name="online">在线</string>
+    <string name="offline">离线</string>
+    <string name="add_manually">手动添加</string>
+
+    <!-- 底部 CTA / 列表 -->
+    <string name="shutdown_all_count">一键全部关机（%1$d 台在线）</string>
+    <string name="discovered_devices">发现 %1$d 台设备（点击配对）</string>
+    <string name="scanning_mdns">正在扫描 _shutdown._tcp …</string>
+
+    <!-- 空状态 -->
+    <string name="no_devices_title">还没有设备</string>
+    <string name="no_devices_desc">让手机和电脑连在同一个局域网，然后扫描自动发现，或手动添加设备。</string>
+
+    <!-- 添加设备弹窗 -->
+    <string name="dialog_add_title">添加设备</string>
+    <string name="field_name">名称</string>
+    <string name="field_ip">IP 地址</string>
+    <string name="field_port">端口</string>
+    <string name="field_token">Token（配对密码）</string>
+    <string name="token_hint">输入电脑端 config.json 里的 token</string>
+    <string name="auto_detect_note">系统类型默认自动识别，连接成功后自动纠正。</string>
+    <string name="os_auto">自动识别</string>
+    <string name="os_windows">Windows</string>
+    <string name="os_macos">macOS</string>
+    <string name="os_linux">Linux（飞牛OS）</string>
+    <string name="save">保存</string>
+    <string name="cancel">取消</string>
+
+    <!-- 删除确认 -->
+    <string name="delete_title">确认移除设备</string>
+    <string name="delete_message">确认移除「%1$s」？此操作不可撤销。</string>
+    <string name="confirm">移除</string>
+
+    <!-- 操作结果 / 错误 -->
+    <string name="msg_input_required">名称 / IP / Token 不能为空</string>
+    <string name="msg_shutdown_sent">%1$s：关机指令已送达</string>
+    <string name="msg_shutdown_failed">%1$s：%2$s</string>
+    <string name="msg_no_online_devices">没有在线设备</string>
+    <string name="err_token">Token 错误 (401)</string>
+    <string name="err_forbidden">IP 未授权 (403)</string>
+    <string name="err_http">HTTP %1$s</string>
+    <string name="err_network">连接失败: %1$s</string>
 </resources>
