@@ -10,6 +10,9 @@ config.json
 # macOS
 .DS_Store
 
+# WorkBuddy 内部记忆（不属于开源代码）
+.workbuddy/
+
 # Android / Gradle
 .gradle/
 .kotlin/
